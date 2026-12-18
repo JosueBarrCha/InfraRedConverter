@@ -1,23 +1,15 @@
+# InfraRedConverter
 
-# Infrared Converter
+Computational monochrome near-infrared photography simulator. RGB input cannot uniquely determine NIR reflectance; outputs are estimates, not measured infrared photographs.
 
-A tool for converting infrared files.
+## Foundation (0.1.0)
 
-## Project Structure
+Python 3.11+, NumPy and Pillow. No neural model or external spectral data is required yet.
 
-Infrared converter/ ├── input/ # Place input files here (contents ignored by git) ├── model/ # Model files go here (contents ignored by git) ├── output/ # Output files go here (contents ignored by git) └── test.py # Main test script
+```sh
+python -m pip install -e ".[dev]"
+pytest
+infrared input.jpg output.png
+```
 
-
-## Usage
-
-1. Place your input files in the `input/` folder
-2. Ensure the required model files are in the `model/` folder
-3. Run `test.py`
-4. Results will be saved to the `output/` folder
-
-## Notes
-
-- The `input/`, `model/`, and `output/` folders are tracked by git, but their contents are ignored via `.gitignore`.
-- Place any required files locally after cloning.
-
-You can copy this directly into a new file on GitHub by going to Add file → Create new file, naming it README.md, and pasting the content. Feel free to adjust the description and usage instructions to match your project!
+The CLI currently produces a **visible-light grayscale baseline**, not an infrared simulation. The spectral integration API is available for measured or explicitly synthetic curves. See ROADMAP.md. The original Aerochrome implementation is preserved in the legacy branch.
